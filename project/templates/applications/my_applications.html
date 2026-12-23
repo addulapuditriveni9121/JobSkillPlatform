@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .application-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .application-card h2 {
+            margin-top: 0;
+            color: #0d6efd;
+        }
+
+        .application-card p {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #198754;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .date {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 8px 8px 8px 0;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .jobs {
+            background: #0d6efd;
+        }
+
+        .jobs:hover {
+            background: #0b5ed7;
+        }
+
+        .dashboard {
+            background: #198754;
+        }
+
+        .dashboard:hover {
+            background: #157347;
+        }
+
+        .track {
+            background: #6f42c1;
+        }
+
+        .track:hover {
+            background: #59359a;
+        }
+
+        .interview-btn {
+            background: #2563eb;
+        }
+
+        .interview-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 My Applications</h1>
+
+    {% if applications %}
+
+        {% for application in applications %}
+
+            <div class="application-card">
+
+                <h2>{{ application.job.title }}</h2>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ application.job.company }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ application.job.location }}
+                </p>
+
+                <p>
+                    <strong>Salary:</strong>
+                    {{ application.job.salary }}
+                </p>
+
+                <p class="date">
+                    <strong>Applied On:</strong>
+                    {{ application.applied_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <span class="status">
+                    Application Submitted
+                </span>
+
+                <div class="buttons">
+
+                    <!-- Track Application Button -->
+                    <a href="{% url 'track_application' application.id %}"
+                       class="btn track">
+                        📊 Track Application
+                    </a>
+
+                   <!-- Interview Details Button -->
+                    {% if application.interviews.first %}
+                        <a href="{% url 'interview_details' application.id %}"
+                            class="btn interview-btn">
+                                🎤 View Interview Details
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No Applications Yet</h2>
+
+            <p>
+                You have not applied for any jobs yet.
+            </p>
+
+            <div class="buttons">
+                <a href="/jobs/" class="btn jobs">
+                    💼 Browse Jobs
+                </a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Bottom Navigation -->
+    <div class="buttons">
+
+        <a href="/apply/dashboard/" class="btn dashboard">
+            🏠 Back to Dashboard
+        </a>
+
+        <a href="/jobs/" class="btn jobs">
+            💼 Browse Jobs
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

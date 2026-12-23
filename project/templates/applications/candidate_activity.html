@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Candidate Activity</h2>
+            <p class="text-muted">Application activity timeline</p>
+        </div>
+
+        <a href="javascript:history.back()" class="btn btn-outline-secondary">
+            Back
+        </a>
+    </div>
+
+    <!-- Candidate Details -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Application #{{ application.id }}</h5>
+
+            <p>
+                Candidate:
+                {{ application.full_name }}
+            </p>
+
+            <p class="mb-0">
+                Job: {{ application.job.title }}
+            </p>
+        </div>
+    </div>
+
+    <!-- Activity Timeline -->
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">Activity Timeline</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% for activity in activities %}
+
+                <div class="border-start border-3 border-primary ps-4 pb-4 position-relative">
+
+                    <div class="position-absolute"
+                         style="left:-9px;top:0;width:14px;height:14px;
+                                background:#0d6efd;border-radius:50%;">
+                    </div>
+
+                    <h6 class="fw-bold">
+                        {{ activity.get_activity_type_display }}
+                    </h6>
+
+                    <p class="mb-1">
+                        {{ activity.description }}
+                    </p>
+
+                    <small class="text-muted">
+                        {% if activity.performed_by %}
+                            By {{ activity.performed_by.username }}
+                        {% else %}
+                            System activity
+                        {% endif %}
+                    </small>
+
+                    <br>
+
+                    <small class="text-muted">
+                        {{ activity.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <div class="alert alert-info">
+                    No activities recorded for this candidate yet.
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

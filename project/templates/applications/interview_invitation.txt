@@ -1,0 +1,43 @@
+
+Subject: Interview Invitation – {{ job_title }} at {{ company_name }}
+
+Dear {{ candidate_name }},
+
+Congratulations! You have been invited to attend an interview for the following position.
+
+INTERVIEW DETAILS
+-----------------------------------
+
+Job Position: {{ job_title }}
+Company: {{ company_name }}
+
+Interview Date: {{ interview_date }}
+Interview Time: {{ interview_time }}
+Interview Mode: {{ interview_mode }}
+
+Location / Meeting Link: {{ location }}
+
+{% if meeting_link %}
+Online Meeting Link: {{ meeting_link }}
+{% endif %}
+
+{% if venue %}
+Interview Venue: {{ venue }}
+{% endif %}
+
+INSTRUCTIONS
+-----------------------------------
+
+{{ notes|default:"Please be prepared for your interview and join on time." }}
+
+Please confirm your interview attendance through your JobSkillPlatform account.
+
+We wish you the best of luck with your interview!
+
+Best regards,
+Recruitment Team
+JobSkillPlatform
+
+-----------------------------------
+This is an automated interview invitation.
+Please log in to JobSkillPlatform for further details.

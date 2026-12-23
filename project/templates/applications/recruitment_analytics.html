@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Analytics</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .section {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .section h2 {
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            margin-bottom: 22px;
+        }
+
+        .stat-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        .selected {
+            background: #16a34a;
+        }
+
+        .rejected {
+            background: #ef4444;
+        }
+
+        .shortlisted {
+            background: #f59e0b;
+        }
+
+        .interviews {
+            background: #8b5cf6;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .number {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Recruitment Analytics Dashboard</h1>
+        <p>Overview of recruitment activities and candidate performance.</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Applications</h3>
+            <div class="number">{{ total_applications }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Jobs</h3>
+            <div class="number">{{ total_jobs }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Selected Candidates</h3>
+            <div class="number">{{ total_selected }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Rejected Candidates</h3>
+            <div class="number">{{ total_rejected }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Shortlisted Candidates</h3>
+            <div class="number">{{ total_shortlisted }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Interviews</h3>
+            <div class="number">{{ total_interviews }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Selection Rate</h3>
+            <div class="number">{{ selection_rate }}%</div>
+        </div>
+
+    </div>
+
+    <!-- Application Status Statistics -->
+    <div class="section">
+
+        <h2>Candidate Status Overview</h2>
+
+        {% if total_applications > 0 %}
+
+        <div class="stat">
+            <div class="stat-info">
+                <span>Selected</span>
+                <span>{{ total_selected }}</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill selected"
+                     style="width: {% widthratio total_selected total_applications 100 %}%;">
+                </div>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-info">
+                <span>Rejected</span>
+                <span>{{ total_rejected }}</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill rejected"
+                     style="width: {% widthratio total_rejected total_applications 100 %}%;">
+                </div>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-info">
+                <span>Shortlisted</span>
+                <span>{{ total_shortlisted }}</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill shortlisted"
+                     style="width: {% widthratio total_shortlisted total_applications 100 %}%;">
+                </div>
+            </div>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Interview Statistics -->
+    <div class="section">
+
+        <h2>Interview Overview</h2>
+
+        <div class="stat">
+            <div class="stat-info">
+                <span>Total Interviews</span>
+                <span>{{ total_interviews }}</span>
+            </div>
+
+            <div class="bar">
+                <div class="fill interviews"
+                     style="width: {% if total_applications > 0 %}{% widthratio total_interviews total_applications 100 %}{% else %}0{% endif %}%;">
+                </div>
+            </div>
+        </div>
+
+        <p>
+            Interview records created:
+            <strong>{{ total_interviews }}</strong>
+        </p>
+
+    </div>
+
+    <div class="footer">
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

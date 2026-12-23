@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1, h2, h3 {
+            color: #1e3a8a;
+        }
+
+        .start-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .start-button:hover {
+            background: #172554;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1e3a8a;
+        }
+
+        .completed {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+
+    <h2>Course Lessons</h2>
+
+    {% for lesson in lessons %}
+
+        <div class="lesson">
+
+            <h3>{{ lesson.order }}. {{ lesson.title }}</h3>
+
+            <p>{{ lesson.content }}</p>
+
+            <a href="{% url 'lesson_detail' lesson.id %}"
+               class="start-button">
+                Start Lesson
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No lessons available for this course yet.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'courses' %}" class="back-button">
+        ← Back to Courses
+    </a>
+<hr>
+
+<h2>Course Certificate</h2>
+
+<p>Complete all lessons to receive your certificate.</p>
+
+<a href="{% url 'generate_certificate' course.id %}">
+    Get My Certificate
+</a>
+</div>
+
+</body>
+</html>

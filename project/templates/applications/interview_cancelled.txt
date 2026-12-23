@@ -1,0 +1,33 @@
+
+Subject: Interview Cancelled – {{ job_title }}
+
+Dear {{ candidate_name }},
+
+We regret to inform you that your scheduled interview has been cancelled.
+
+Interview Details:
+-----------------
+Job Position: {{ job_title }}
+Company: {{ company_name }}
+Date: {{ interview_date }}
+Time: {{ interview_time }}
+Mode: {{ interview_mode }}
+
+{% if meeting_link %}
+Meeting Link: {{ meeting_link }}
+{% endif %}
+
+{% if venue %}
+Venue: {{ venue }}
+{% endif %}
+
+{% if notes %}
+Additional Information:
+{{ notes }}
+{% endif %}
+
+We apologize for any inconvenience caused. If the interview is rescheduled, you will receive a new invitation.
+
+Best regards,
+Recruitment Team
+JobSkillPlatform

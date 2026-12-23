@@ -1,0 +1,33 @@
+Subject: Interview Rescheduled – {{ job_title }}
+
+Dear {{ candidate_name }},
+
+Your interview for the following position has been rescheduled.
+
+Job Position: {{ job_title }}
+Company: {{ company_name }}
+
+UPDATED INTERVIEW DETAILS
+-------------------------
+Date: {{ interview_date }}
+Time: {{ interview_time }}
+Mode: {{ interview_mode }}
+
+Location / Meeting Link: {{ location }}
+
+{% if meeting_link %}
+Meeting Link: {{ meeting_link }}
+{% endif %}
+
+{% if venue %}
+Venue: {{ venue }}
+{% endif %}
+
+Instructions:
+{{ notes|default:"Please attend your interview at the updated date and time." }}
+
+Please check the updated interview details carefully.
+
+Best regards,
+Recruitment Team
+JobSkillPlatform

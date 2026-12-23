@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Application</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .job-info {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .job-info h2 {
+            color: #0d6efd;
+        }
+
+        .job-info p {
+            color: #666;
+        }
+
+        .timeline {
+            margin-top: 30px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 22px 0;
+        }
+
+        .circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .completed {
+            background: #198754;
+            color: white;
+        }
+
+        .pending {
+            background: #ddd;
+            color: #777;
+        }
+
+        .step-text {
+            font-size: 17px;
+        }
+
+        .current {
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .rejected {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .applications {
+            background: #0d6efd;
+        }
+
+        .dashboard {
+            background: #198754;
+        }
+
+        /* Status History */
+
+        .history-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+
+        .history-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .history-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8faff;
+            border-left: 4px solid #0d6efd;
+            border-radius: 8px;
+        }
+
+        .history-status {
+            font-weight: bold;
+            color: #0d6efd;
+            margin-bottom: 6px;
+        }
+
+        .history-date {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .no-history {
+            text-align: center;
+            color: #888;
+            padding: 15px;
+        }
+
+        .timeline {
+    margin: 30px 0;
+    padding-left: 20px;
+    border-left: 3px solid #dbe3ef;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 15px 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.timeline-item h3 {
+    margin: 0 0 10px;
+    color: #2563eb;
+    font-size: 18px;
+}
+
+.timeline-item p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 20px;
+    width: 13px;
+    height: 13px;
+    background: #2563eb;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    margin: 22px 0;
+}
+
+.step-text {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.step-date {
+    font-size: 13px;
+    color: #777;
+    margin-top: 6px;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📊 Track Application</h1>
+
+        <div class="job-info">
+
+            <h2>{{ application.job.title }}</h2>
+
+            <p>
+                <strong>Company:</strong>
+                {{ application.job.company }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ application.job.location }}
+            </p>
+
+            <p>
+                <strong>Applied On:</strong>
+                {{ application.applied_at|date:"d M Y, h:i A" }}
+            </p>
+
+        </div>
+
+<!-- Application Timeline -->
+
+<div class="timeline">
+
+    <!-- Applied -->
+
+    <div class="step">
+
+        <div class="circle completed">
+            ✓
+        </div>
+
+        <div class="step-text">
+            Applied
+
+            <div class="step-date">
+                {{ application.applied_at|date:"d M Y, h:i A" }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Under Review -->
+
+    <div class="step">
+
+        <div class="circle
+        {% if application.status == 'review' or application.status == 'shortlisted' or application.status == 'interview' or application.status == 'selected' %}
+            completed
+        {% else %}
+            pending
+        {% endif %}">
+
+            {% if application.status == 'review' or application.status == 'shortlisted' or application.status == 'interview' or application.status == 'selected' %}
+                ✓
+            {% else %}
+                2
+            {% endif %}
+
+        </div>
+
+        <div class="step-text">
+            Under Review
+
+            <div class="step-date">
+                {% if review_date %}
+                {{ review_date|date:"d M Y, h:i A" }}
+                {% else %}
+                    Pending
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Shortlisted -->
+
+    <div class="step">
+
+        <div class="circle
+        {% if application.status == 'shortlisted' or application.status == 'interview' or application.status == 'selected' %}
+            completed
+        {% else %}
+            pending
+        {% endif %}">
+
+            {% if application.status == 'shortlisted' or application.status == 'interview' or application.status == 'selected' %}
+                ✓
+            {% else %}
+                3
+            {% endif %}
+
+        </div>
+
+        <div class="step-text">
+            Shortlisted
+
+            <div class="step-date">
+                {% if shortlisted_date %}
+                {{ shortlisted_date|date:"d M Y, h:i A" }}
+                {% else %}
+                    Pending
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Interview -->
+
+    <div class="step">
+
+        <div class="circle
+        {% if application.status == 'interview' or application.status == 'selected' %}
+            completed
+        {% else %}
+            pending
+        {% endif %}">
+
+            {% if application.status == 'interview' or application.status == 'selected' %}
+                ✓
+            {% else %}
+                4
+            {% endif %}
+
+        </div>
+
+        <div class="step-text">
+            Interview
+
+            <div class="step-date">
+                {% if interview_date %}
+                {{ interview_date|date:"d M Y, h:i A" }}
+                {% else %}
+                    Pending
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Selected -->
+
+    <div class="step">
+
+        <div class="circle
+        {% if application.status == 'selected' %}
+            completed
+        {% else %}
+            pending
+        {% endif %}">
+
+            {% if application.status == 'selected' %}
+                ✓
+            {% else %}
+                5
+            {% endif %}
+
+        </div>
+
+        <div class="step-text">
+            Selected
+
+            <div class="step-date">
+                {% if selected_date %}
+                {{ selected_date|date:"d M Y, h:i A" }}
+                {% else %}
+                Pending
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Rejected -->
+
+    {% if application.status == 'rejected' %}
+
+        <div class="step">
+
+            <div class="circle pending">
+                ✕
+            </div>
+
+            <div class="step-text rejected">
+                Application Rejected
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+        <!-- Status History -->
+
+        <div class="history-section">
+
+            <h2>📜 Status History</h2>
+
+            {% if history %}
+
+                {% for item in history %}
+
+                    <div class="history-item">
+
+                        <div class="history-status">
+                            {{ item.status|title }}
+                        </div>
+
+                        <div class="history-date">
+                            {{ item.changed_at|date:"d M Y, h:i A" }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-history">
+                    No status updates recorded yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <a
+                href="{% url 'my_applications' %}"
+                class="btn applications"
+            >
+                📋 My Applications
+            </a>
+
+            <a
+                href="/apply/dashboard/"
+                class="btn dashboard"
+            >
+                🏠 Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
