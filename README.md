@@ -1,4 +1,4 @@
-\# JobSkillPlatform
+JobSkillPlatform
 
 
 
@@ -6,87 +6,86 @@ A Django-based Job Portal and Skill Management Platform designed to connect job 
 
 
 
-\## Project Overview
+Project Overview
 
 
 
 JobSkillPlatform provides a platform where candidates can create profiles, build resumes, explore job opportunities, apply for jobs, and track their applications. Recruiters can manage job applications and candidate selection activities.
 
 
-
-\## Features
-
-
-
-\### Candidate Module
-
-\- User registration and login
-
-\- Email OTP verification
-
-\- Candidate profile management
-
-\- Resume upload and resume builder
-
-\- Resume quality analysis
-
-\- Job search and filtering
-
-\- Save jobs for later
-
-\- Apply for jobs
-
-\- Track application status
+Features
 
 
 
-\### Recruiter Module
+Candidate Module
 
-\- Recruiter dashboard
+User registration and login
 
-\- Candidate search
+Email OTP verification
 
-\- Application management
+Candidate profile management
 
-\- Shortlisting and rejection
+Resume upload and resume builder
 
-\- Interview management
+Resume quality analysis
 
-\- Excel and PDF reports
+Job search and filtering
 
+Save jobs for later
 
+Apply for jobs
 
-\## Technologies Used
-
-
-
-\- Python
-
-\- Django
-
-\- HTML
-
-\- CSS
-
-\- Bootstrap
-
-\- JavaScript
-
-\- SQLite
-
-\- Pillow
-
-\- ReportLab
-
-\- OpenPyXL
+Track application status
 
 
 
-\## Project Structure
+Recruiter Module
+
+Recruiter dashboard
+
+Candidate search
+
+Application management
+
+Shortlisting and rejection
+
+Interview management
+
+Excel and PDF reports
 
 
 
-```text
+Technologies Used
+
+
+
+Python
+
+Django
+
+HTML
+
+CSS
+
+Bootstrap
+
+JavaScript
+
+SQLite
+
+Pillow
+
+ReportLab
+
+OpenPyXL
+
+
+
+Project Structure
+
+
+
+text
 
 JobSkillPlatform/
 
@@ -116,11 +115,11 @@ JobSkillPlatform/
 
 └── .gitignore
 
-```
 
 
 
-\## Installation and Setup
+
+Installation and Setup
 
 
 
@@ -128,11 +127,11 @@ JobSkillPlatform/
 
 
 
-```bash
+bash
 
 git clone https://github.com/addulapuditriveni9121/JobSkillPlatform.git
 
-```
+
 
 
 
@@ -140,11 +139,11 @@ git clone https://github.com/addulapuditriveni9121/JobSkillPlatform.git
 
 
 
-```bash
+bash
 
 cd JobSkillPlatform
 
-```
+
 
 
 
@@ -152,11 +151,11 @@ cd JobSkillPlatform
 
 
 
-```bash
+bash
 
 python -m venv venv
 
-```
+
 
 
 
@@ -168,11 +167,11 @@ Windows:
 
 
 
-```bash
+bash
 
 venv\\Scripts\\activate
 
-```
+
 
 
 
@@ -180,11 +179,11 @@ venv\\Scripts\\activate
 
 
 
-```bash
+bash
 
 pip install -r requirements.txt
 
-```
+
 
 
 
@@ -192,11 +191,11 @@ pip install -r requirements.txt
 
 
 
-```bash
+bash
 
 python manage.py migrate
 
-```
+
 
 
 
@@ -204,11 +203,11 @@ python manage.py migrate
 
 
 
-```bash
+bash
 
 python manage.py runserver
 
-```
+
 
 
 
@@ -220,11 +219,11 @@ http://127.0.0.1:8000/
 
 
 
-\## Developer
+Developer
 
 
 
-\*\*Triveni Addulapudi\*\*
+Triveni Addulapudi
 
 
 
@@ -232,7 +231,7 @@ GitHub: https://github.com/addulapuditriveni9121
 
 
 
-\## Project Status
+Project Status
 
 
 
