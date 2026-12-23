@@ -1,0 +1,982 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | JobSkillPlatform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263238;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+
+        h2 {
+            margin-bottom: 18px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header a {
+            background: #263b80;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .panel, .card, .chart-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .panel {
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            color: #687386;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #263b80;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f4f6f9;
+        }
+
+        /* Filter section */
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-grid label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .filter-grid input,
+        .filter-grid select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        /* Export buttons */
+
+        .export-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .export-buttons a,
+        .export-buttons button {
+            display: inline-block;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white !important;
+            text-decoration: none !important;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .btn-filter {
+            background: #2563eb !important;
+        }
+
+        .btn-excel {
+            background: #16a34a !important;
+        }
+
+        .btn-pdf {
+            background: #dc2626 !important;
+        }
+
+        .btn-reset {
+            background: #64748b !important;
+        }
+
+        .export-buttons a:hover,
+        .export-buttons button:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        /* Analytics charts */
+
+        .analytics-section {
+            margin-bottom: 25px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            height: 380px;
+        }
+
+        .chart-card h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 290px;
+            width: 100%;
+        }
+
+        .chart-wrapper canvas {
+            max-width: 100%;
+        }
+
+        .activity {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        @media(max-width: 768px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card {
+                height: 360px;
+            }
+
+            .chart-wrapper {
+                height: 270px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 14px;
+            }
+
+            .panel, .card, .chart-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>JobSkillPlatform Management Overview</p>
+    </div>
+
+    <a href="/admin/">Django Admin</a>
+</div>
+
+
+<!-- 1. ADVANCED APPLICATION FILTERS -->
+
+<div class="panel">
+
+    <h2>Advanced Application Filters</h2>
+
+    <form method="GET">
+
+        <div class="filter-grid">
+
+            <div>
+                <label>Start Date</label>
+                <input type="date"
+                       name="start_date"
+                       value="{{ start_date }}">
+            </div>
+
+            <div>
+                <label>End Date</label>
+                <input type="date"
+                       name="end_date"
+                       value="{{ end_date }}">
+            </div>
+
+            <div>
+                <label>Job Title</label>
+
+                <select name="job">
+                    <option value="">All Jobs</option>
+
+                    {% for job in jobs %}
+                        <option value="{{ job.id }}"
+                            {% if selected_job == job.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ job.title }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Application Status</label>
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+
+                    {% for value, label in status_choices %}
+                        <option value="{{ value }}"
+                            {% if selected_status == value %}
+                                selected
+                            {% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Experience Type</label>
+
+                <select name="job_type">
+                    <option value="">All Experience Types</option>
+
+                    {% for value, label in job_type_choices %}
+                        <option value="{{ value }}"
+                            {% if selected_job_type == value %}
+                                selected
+                            {% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <div class="export-buttons">
+
+            <button type="submit" class="btn-filter">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'export_applications_excel' %}?{{ request.GET.urlencode }}"
+               class="btn-excel">
+                Download Excel
+            </a>
+
+            <a href="{% url 'export_applications_pdf' %}?{{ request.GET.urlencode }}"
+               class="btn-pdf">
+                Download PDF
+            </a>
+
+            <a href="{% url 'admin_dashboard' %}"
+               class="btn-reset">
+                Reset Filters
+            </a>
+
+        </div>
+
+    </form>
+
+    {% if filter_error %}
+        <p style="color:red;margin-top:15px;">
+            {{ filter_error }}
+        </p>
+    {% endif %}
+
+</div>
+
+
+<!-- 2. FILTERED APPLICATION RESULTS -->
+
+<div class="panel">
+
+    <h2>Filtered Application Results</h2>
+
+    <h3>
+        Total Matching Applications:
+        <span style="color:#263b80;">
+            {{ filtered_application_count }}
+        </span>
+    </h3>
+
+    <p style="color:#687386;">
+        Showing up to 50 matching applications.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Job Title</th>
+                <th>Experience</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for application in filtered_applications %}
+            <tr>
+                <td>{{ application.full_name }}</td>
+                <td>{{ application.job.title }}</td>
+                <td>{{ application.job.get_job_type_display }}</td>
+                <td>{{ application.get_status_display }}</td>
+                <td>{{ application.applied_at|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No matching applications found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 3. DASHBOARD STATISTICS -->
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Candidates</h3>
+        <div class="number">{{ total_candidates }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Total Jobs</h3>
+        <div class="number">{{ total_jobs }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Total Applications</h3>
+        <div class="number">{{ total_applications }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Total Interviews</h3>
+        <div class="number">{{ total_interviews }}</div>
+    </div>
+
+</div>
+
+
+<!-- 4. APPLICATION STATUS OVERVIEW -->
+
+<div class="panel">
+
+    <h2>Application Status Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Applied</h3>
+            <div class="number">{{ applied_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Under Review</h3>
+            <div class="number">{{ review_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Shortlisted</h3>
+            <div class="number">{{ shortlisted_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Interview</h3>
+            <div class="number">{{ interview_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Selected</h3>
+            <div class="number">{{ selected_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Rejected</h3>
+            <div class="number">{{ rejected_count }}</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- 5. INTERVIEW OVERVIEW -->
+
+<div class="panel">
+
+    <h2>Interview Overview</h2>
+
+    <p>
+        Scheduled Interviews:
+        <strong>{{ scheduled_interviews }}</strong>
+    </p>
+
+    <p>
+        Completed Interviews:
+        <strong>{{ completed_interviews }}</strong>
+    </p>
+
+    <p>
+        Cancelled Interviews:
+        <strong>{{ cancelled_interviews }}</strong>
+    </p>
+
+</div>
+
+
+<!-- 6. MONTHLY APPLICATION ANALYTICS CHART -->
+
+<div class="panel">
+
+    <h2>Monthly Application Analytics</h2>
+
+    <div style="height:350px;position:relative;">
+        <canvas id="applicationChart"></canvas>
+    </div>
+
+</div>
+
+
+<!-- 7. DATE-WISE APPLICATION REPORTS -->
+
+<div class="panel">
+
+    <h2>Date-wise Application Reports</h2>
+
+    <h3>Daily Applications - Last 7 Days</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for report in daily_reports %}
+            <tr>
+                <td>{{ report.report_date|date:"d M Y" }}</td>
+                <td>{{ report.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No daily reports found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 8. WEEKLY APPLICATION REPORTS -->
+
+<div class="panel">
+
+    <h2>Weekly Applications - Last 8 Weeks</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Week Starting</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for report in weekly_reports %}
+            <tr>
+                <td>{{ report.report_week|date:"d M Y" }}</td>
+                <td>{{ report.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No weekly reports found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 9. ADVANCED ANALYTICS - FOUR CHARTS -->
+
+<div class="analytics-section">
+
+    <h2>Advanced Analytics</h2>
+
+    <div class="analytics-grid">
+
+        <div class="chart-card">
+            <h3>Application Status</h3>
+            <div class="chart-wrapper">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Job-wise Applications</h3>
+            <div class="chart-wrapper">
+                <canvas id="jobChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Daily Applications (Last 7 Days)</h3>
+            <div class="chart-wrapper">
+                <canvas id="dailyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Interview Status</h3>
+            <div class="chart-wrapper">
+                <canvas id="interviewChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- 10. MONTHLY APPLICATION REPORT -->
+
+<div class="panel">
+
+    <h2>Monthly Applications - Last 12 Months</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for report in monthly_reports %}
+            <tr>
+                <td>{{ report.report_month|date:"F Y" }}</td>
+                <td>{{ report.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No monthly reports found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 11. STATUS-WISE APPLICATION REPORT -->
+
+<div class="panel">
+
+    <h2>Status-wise Application Report</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for report in status_reports %}
+            <tr>
+                <td>{{ report.status|title }}</td>
+                <td>{{ report.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No status reports found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 12. JOB-WISE APPLICATION REPORT -->
+
+<div class="panel">
+
+    <h2>Job-wise Application Report</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for report in job_reports %}
+            <tr>
+                <td>{{ report.job__title }}</td>
+                <td>{{ report.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No job reports found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 13. RECENT APPLICATIONS -->
+
+<div class="panel">
+
+    <h2>Recent Applications</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Job</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for application in recent_applications %}
+            <tr>
+                <td>{{ application.full_name }}</td>
+                <td>{{ application.job.title }}</td>
+                <td>{{ application.get_status_display }}</td>
+                <td>{{ application.applied_at|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No applications found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- 14. RECENT ACTIVITIES -->
+
+<div class="panel">
+
+    <h2>Recent Activities</h2>
+
+    {% for activity in recent_activities %}
+
+        <div class="activity">
+
+            <strong>
+                {{ activity.get_activity_type_display }}
+            </strong>
+
+            <p>{{ activity.description }}</p>
+
+            <small>
+                {{ activity.created_at|date:"d M Y, h:i A" }}
+            </small>
+
+        </div>
+
+    {% empty %}
+
+        <p>No activities found.</p>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- CHART DATA: KEEP THESE IDS UNIQUE -->
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_values|json_script:"chart-values" }}
+
+{{ status_chart_labels|json_script:"status-labels" }}
+{{ status_chart_values|json_script:"status-values" }}
+
+{{ job_chart_labels|json_script:"job-labels" }}
+{{ job_chart_values|json_script:"job-values" }}
+
+{{ daily_chart_labels|json_script:"daily-labels" }}
+{{ daily_chart_values|json_script:"daily-values" }}
+
+{{ interview_chart_labels|json_script:"interview-labels" }}
+{{ interview_chart_values|json_script:"interview-values" }}
+
+
+<!-- ALL CHART JAVASCRIPT: ONE SCRIPT ONLY -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    function getChartData(id) {
+
+        const element = document.getElementById(id);
+
+        if (!element) {
+            console.error("Missing chart data:", id);
+            return [];
+        }
+
+        try {
+            return JSON.parse(element.textContent);
+        } catch (error) {
+            console.error("Chart JSON error:", id, error);
+            return [];
+        }
+    }
+
+
+    function createChart(canvasId, type, labels, values, dataset, options = {}) {
+
+        const canvas = document.getElementById(canvasId);
+
+        if (!canvas) {
+            console.error("Canvas not found:", canvasId);
+            return;
+        }
+
+        if (!Array.isArray(labels) || !Array.isArray(values)) {
+            console.error("Invalid chart arrays:", canvasId);
+            return;
+        }
+
+        new Chart(canvas, {
+            type: type,
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: dataset.label,
+                    data: values,
+                    backgroundColor: dataset.backgroundColor,
+                    borderColor: dataset.borderColor,
+                    borderWidth: 1,
+                    fill: dataset.fill || false,
+                    tension: dataset.tension || 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "bottom"
+                    }
+                },
+                ...options
+            }
+        });
+    }
+
+
+    // 1. MONTHLY APPLICATION CHART
+
+    createChart(
+        "applicationChart",
+        "bar",
+        getChartData("chart-labels"),
+        getChartData("chart-values"),
+        {
+            label: "Monthly Applications",
+            backgroundColor: "#2563EB"
+        },
+        {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    );
+
+
+    // 2. APPLICATION STATUS CHART
+
+    createChart(
+        "statusChart",
+        "doughnut",
+        getChartData("status-labels"),
+        getChartData("status-values"),
+        {
+            label: "Applications",
+            backgroundColor: [
+                "#2563EB",
+                "#F59E0B",
+                "#10B981",
+                "#8B5CF6",
+                "#EF4444",
+                "#64748B"
+            ]
+        }
+    );
+
+
+    // 3. JOB-WISE APPLICATIONS CHART
+
+    createChart(
+        "jobChart",
+        "bar",
+        getChartData("job-labels"),
+        getChartData("job-values"),
+        {
+            label: "Applications",
+            backgroundColor: "#3B82F6"
+        },
+        {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    );
+
+
+    // 4. DAILY APPLICATIONS CHART
+
+    createChart(
+        "dailyChart",
+        "line",
+        getChartData("daily-labels"),
+        getChartData("daily-values"),
+        {
+            label: "Daily Applications",
+            borderColor: "#8B5CF6",
+            backgroundColor: "rgba(139, 92, 246, 0.15)",
+            fill: true,
+            tension: 0.3
+        },
+        {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    );
+
+
+    // 5. INTERVIEW STATUS CHART
+
+    createChart(
+        "interviewChart",
+        "pie",
+        getChartData("interview-labels"),
+        getChartData("interview-values"),
+        {
+            label: "Interviews",
+            backgroundColor: [
+                "#0EA5E9",
+                "#22C55E",
+                "#EF4444",
+                "#F59E0B"
+            ]
+        }
+    );
+
+});
+
+</script>
+
+</body>
+</html>

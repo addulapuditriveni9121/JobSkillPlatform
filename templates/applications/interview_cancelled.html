@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Cancelled</title>
+</head>
+<body style="margin:0; padding:0; background:#f1f5f9; font-family:Arial,sans-serif;">
+
+    <div style="max-width:600px; margin:30px auto; background:white;
+                border-radius:10px; overflow:hidden;">
+
+        <div style="background:#991b1b; color:white; padding:25px;
+                    text-align:center;">
+            <h2>Interview Cancellation Notice</h2>
+        </div>
+
+        <div style="padding:30px; color:#334155;">
+
+            <p>Dear {{ candidate_name }},</p>
+
+            <p>
+                We regret to inform you that your scheduled interview
+                has been cancelled.
+            </p>
+
+            <div style="background:#fef2f2; padding:20px;
+                        border-radius:8px; border-left:4px solid #dc2626;">
+
+                <h3 style="color:#991b1b;">Interview Details</h3>
+
+                <p><strong>Position:</strong> {{ job_title }}</p>
+                <p><strong>Company:</strong> {{ company_name }}</p>
+                <p><strong>Date:</strong> {{ interview_date }}</p>
+                <p><strong>Time:</strong> {{ interview_time }}</p>
+                <p><strong>Mode:</strong> {{ interview_mode }}</p>
+                <p><strong>Location:</strong> {{ location }}</p>
+
+                {% if meeting_link %}
+                <p>
+                    <strong>Meeting Link:</strong>
+                    {{ meeting_link }}
+                </p>
+                {% endif %}
+
+                {% if venue %}
+                <p><strong>Venue:</strong> {{ venue }}</p>
+                {% endif %}
+
+            </div>
+
+            {% if notes %}
+            <p><strong>Additional Information:</strong></p>
+            <p>{{ notes }}</p>
+            {% endif %}
+
+            <p>
+                We apologize for any inconvenience caused.
+                If the interview is rescheduled, you will receive
+                a new invitation.
+            </p>
+
+            <p>
+                Best regards,<br>
+                <strong>Recruitment Team</strong><br>
+                JobSkillPlatform
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

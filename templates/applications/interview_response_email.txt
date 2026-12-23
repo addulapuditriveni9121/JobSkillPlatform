@@ -1,0 +1,21 @@
+JobSkillPlatform - Interview Response Notification
+
+Hello Admin,
+
+A candidate has responded to their scheduled interview.
+
+Candidate Name: {{ candidate_name }}
+Candidate Email: {{ candidate_email }}
+
+Job Position: {{ job_title }}
+Company: {{ company_name }}
+
+Interview Date: {{ interview_date }}
+Interview Time: {{ interview_time }}
+Interview Mode: {{ interview_mode }}
+
+Candidate Response: {{ response_label }}
+
+Please log in to JobSkillPlatform Admin to review the candidate's response.
+
+Automated notification from JobSkillPlatform.

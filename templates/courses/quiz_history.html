@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2563eb;
+            text-align: center;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .score {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .date {
+            color: #666;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Quiz History</h1>
+
+    {% if attempts %}
+
+        {% for attempt in attempts %}
+
+            <div class="quiz-card">
+
+                <h2>{{ attempt.quiz.title }}</h2>
+
+                <p>
+                    Score:
+                    <span class="score">
+                        {{ attempt.score }} / {{ attempt.total_questions }}
+                    </span>
+                </p>
+
+                <p>
+                    Percentage:
+                    <span class="score">
+                        {{ attempt.percentage }}%
+                    </span>
+                </p>
+
+                <p class="date">
+                    Attempted at: {{ attempt.attempted_at|date:"d M Y, h:i A" }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No quiz attempts yet!</h2>
+            <p>Complete a quiz to see your history here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'learning_dashboard' %}" class="back-button">
+        Back to Learning Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

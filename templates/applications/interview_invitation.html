@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Invitation</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f1f5f9; font-family:Arial,Helvetica,sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1f5f9; padding:30px 10px;">
+    <tr>
+        <td align="center">
+
+            <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background-color:#ffffff; border-radius:12px; overflow:hidden;">
+
+                <!-- Header -->
+                <tr>
+                    <td align="center" style="background-color:#1e3a8a; padding:35px 25px; color:#ffffff;">
+
+                        <h1 style="margin:0; font-size:26px; color:#ffffff;">
+                            JobSkillPlatform
+                        </h1>
+
+                        <p style="margin:12px 0 0; font-size:15px; color:#dbeafe;">
+                            Congratulations! You have been invited for an interview.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- Main Content -->
+                <tr>
+                    <td style="padding:35px 30px; color:#334155;">
+
+                        <p style="font-size:16px; margin-top:0;">
+                            Dear <strong>{{ candidate_name }}</strong>,
+                        </p>
+
+                        <p style="font-size:15px; line-height:1.7;">
+                            We are pleased to invite you to an interview for the following position.
+                            Please review your interview details carefully.
+                        </p>
+
+                        <!-- Job Information -->
+                        <table width="100%" cellpadding="10" cellspacing="0" border="0" style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+
+                            <tr>
+                                <td colspan="2" style="font-size:18px; font-weight:bold; color:#1e3a8a; padding-bottom:15px;">
+                                    Interview Details
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="40%" style="font-size:14px; color:#64748b;">
+                                    Job Position
+                                </td>
+                                <td style="font-size:14px; font-weight:bold; color:#0f172a;">
+                                    {{ job_title }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="font-size:14px; color:#64748b;">
+                                    Company
+                                </td>
+                                <td style="font-size:14px; font-weight:bold; color:#0f172a;">
+                                    {{ company_name }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="font-size:14px; color:#64748b;">
+                                    Interview Date
+                                </td>
+                                <td style="font-size:14px; color:#0f172a;">
+                                    {{ interview_date }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="font-size:14px; color:#64748b;">
+                                    Interview Time
+                                </td>
+                                <td style="font-size:14px; color:#0f172a;">
+                                    {{ interview_time }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="font-size:14px; color:#64748b;">
+                                    Interview Mode
+                                </td>
+                                <td style="font-size:14px; color:#0f172a;">
+                                    {{ interview_mode }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="font-size:14px; color:#64748b;">
+                                    Location
+                                </td>
+                                <td style="font-size:14px; color:#0f172a;">
+                                    {{ location }}
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Meeting Link -->
+                        {% if meeting_link %}
+                        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:25px;">
+                            <tr>
+                                <td align="center" style="padding:15px; background-color:#eff6ff; border-radius:8px;">
+
+                                    <p style="margin:0 0 12px; font-size:15px; color:#1e3a8a; font-weight:bold;">
+                                        Join Your Online Interview
+                                    </p>
+
+                                    <a href="{{ meeting_link }}" style="display:inline-block; padding:13px 24px; background-color:#2563eb; color:#ffffff; text-decoration:none; border-radius:6px; font-size:14px; font-weight:bold;">
+                                        Join Meeting
+                                    </a>
+
+                                    <p style="margin:15px 0 0; font-size:12px; color:#64748b; word-break:break-all;">
+                                        {{ meeting_link }}
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+                        {% endif %}
+
+                        <!-- Instructions -->
+                        <h3 style="margin-top:28px; color:#1e3a8a; font-size:17px;">
+                            Interview Instructions
+                        </h3>
+
+                        <p style="font-size:14px; line-height:1.7; color:#475569;">
+                            {{ notes|default:"Please be prepared for your interview and join on time." }}
+                        </p>
+
+                        <p style="font-size:14px; line-height:1.7;">
+                            Please confirm your interview attendance through your JobSkillPlatform account.
+                        </p>
+
+                        <p style="font-size:14px; line-height:1.7;">
+                            We wish you the best of luck with your interview!
+                        </p>
+
+                        <p style="font-size:14px; line-height:1.7;">
+                            Best regards,<br>
+                            <strong>Recruitment Team</strong><br>
+                            JobSkillPlatform
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td align="center" style="background-color:#f8fafc; padding:20px; border-top:1px solid #e2e8f0;">
+
+                        <p style="margin:0; font-size:12px; color:#64748b;">
+                            This is an automated interview invitation from JobSkillPlatform.
+                        </p>
+
+                        <p style="margin:8px 0 0; font-size:12px; color:#64748b;">
+                            Please log in to your account for further details.
+                        </p>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
